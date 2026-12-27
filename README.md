@@ -1,0 +1,9 @@
+# Haveli: Night Shift
+
+Browser version of the online multiplayer game by Yaman, for iPhone players.
+
+Play: https://pgoku8508-stack.github.io/haveli/
+
+Turn the phone sideways. The first visit downloads about 105 MB. Players on the Android app and in the browser can join the same room with the room code.
+
+Asset licences are in LICENCES.md.
