@@ -8,4 +8,4 @@ Turn the phone sideways. The first visit downloads about 60 MB. Players on the A
 
 Asset licences are in LICENCES.md.
 
-Android app: https://github.com/pgoku8508-stack/haveli/releases/latest/download/Haveli-Night-Shift.apk
+Android app: https://pgoku8508-stack.github.io/haveli/app/
