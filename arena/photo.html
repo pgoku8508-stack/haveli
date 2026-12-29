@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your photo - Clutch Arena</title><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="#060807"><link rel="icon" href="icon-192.png"><link rel="stylesheet" href="style.css?v=3"></head>
+<body><main class="page"><h1>Your photo</h1>
+<label class="photo"><i id="ph"></i><span><b id="t">Tap here to choose your photo</b><small class="mute">Only you and admins see it</small></span><input id="f" type="file" accept="image/*"></label>
+<p id="m" class="note" role="status" hidden></p>
+<a id="back" class="btn" href="com.yaman.clutcharena://login" hidden>Back to the app</a>
+</main><script src="config.js?v=3"></script><script>
+function shrink(f){return new Promise((ok,no)=>{let u=URL.createObjectURL(f),m=new Image;m.onload=()=>{let c=document.createElement("canvas"),d=Math.min(m.naturalWidth,m.naturalHeight);c.width=c.height=192;let x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,192,192);x.drawImage(m,(m.naturalWidth-d)/2,(m.naturalHeight-d)/2,d,d,0,0,192,192);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",.8))};m.onerror=()=>{URL.revokeObjectURL(u);no(new Error("This photo could not be opened. Choose another one"))};m.src=u})}
+const $=i=>document.getElementById(i),say=x=>{$('m').hidden=false;$('m').textContent=x};
+const token=location.hash.slice(1);
+if(!/^[0-9a-f]{64}$/.test(token)){$('f').disabled=true;say('Open this page from the Clutch Arena app.')}
+$('f').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';$('back').hidden=true;say('Sending...');
+try{const p=await shrink(f);const r=await fetch(CFG.url+'/rest/v1/rpc/arena_put_photo',{method:'POST',headers:{'content-type':'application/json',apikey:CFG.key},body:JSON.stringify({p_token:token,p_photo:p})}).catch(()=>{throw new Error('No internet. Check your connection and try again')});
+if(!r.ok)throw new Error((await r.json().catch(()=>({}))).message||'Something went wrong. Try again');
+const m=new Image;m.src=p;m.alt='Your photo';const old=document.querySelector('.photo i,.photo img');old.replaceWith(m);$('t').textContent='Change photo';$('back').hidden=false;say('Done. Go back to the Clutch Arena app, your photo is there.')}catch(x){say(x.message)}};
+</script></body></html>

@@ -49,3 +49,6 @@ img.ava{object-fit:cover}
 .photo img,.photo i{width:84px;height:84px;border-radius:50%;object-fit:cover;flex:none;background:var(--s2);display:grid;place-items:center}
 .photo span{display:grid;gap:4px}
 .photo input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+button.photo{border:0;background:none;color:inherit;text-align:left;padding:0;width:100%;font:inherit}
+.note .pill{margin-top:10px}
+[hidden]{display:none!important}
